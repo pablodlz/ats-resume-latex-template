@@ -1,89 +1,107 @@
-%==============================================================================
-%  EXAMPLE RESUME (fictional) built from resume.tex
-%  ---------------------------------------------------------------------------
-%  Every person, company and contact below is FICTIONAL and exists only to
-%  show how a filled-in resume looks. Replace with your own data or start from
-%  the empty ../template/resume.tex instead.
-%==============================================================================
+% =====================================================================
+%  EXAMPLE RESUME (fictional) — same structure as ../template/resume.tex
+%  Every person, company and contact below is FICTIONAL — it only shows
+%  how a filled-in resume looks. Start from ../template/resume.tex for
+%  your own.
+% =====================================================================
 
 \documentclass[a4paper,10pt]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[english]{babel}
-
-\usepackage[top=1.2cm,bottom=1.2cm,left=1.4cm,right=1.4cm]{geometry}
+\usepackage[portuguese]{babel}
+\usepackage{geometry}
 \usepackage{parskip}
-\usepackage{enumitem}
+\usepackage{hyperref}
 \usepackage{titlesec}
 \usepackage{xcolor}
-\usepackage{hyperref}
-\hypersetup{
-  colorlinks=true,
-  linkcolor=black, urlcolor=black, citecolor=black,
-  pdftitle={Resume - Jordan Rivera}, pdfauthor={Jordan Rivera}
-}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=black, citecolor=black}
 
+\geometry{top=1.0cm, bottom=1.0cm, left=1.0cm, right=1.0cm}
 \pagestyle{empty}
+\hypersetup{pdftitle={Curriculo - Jordan Rivera}, pdfauthor={Jordan Rivera}, bookmarksdepth=1}
+
 \setcounter{secnumdepth}{0}
-\titleformat{\section}{\large\bfseries\uppercase}{}{0em}{}[\vspace{-0.4ex}\titlerule\vspace{0.2ex}]
-\titlespacing{\section}{0pt}{1.2ex}{0.8ex}
-\newlist{tight}{itemize}{1}
-\setlist[tight]{leftmargin=1.25em,itemsep=1pt,topsep=1pt,parsep=0pt}
-\newcommand{\role}[4]{\textbf{#1} \hfill \textbf{#4}\\\textit{#2} \hfill \textit{#3}\par\vspace{0.3ex}}
+\titleformat{\section}{\Large\bfseries}{}{0em}{}[\titlerule\vspace{0.5ex}]
 
 \begin{document}
 
 \begin{center}
-  {\LARGE \textbf{Jordan Rivera}}\\[0.35ex]
-  Remote, Brazil \textbullet{} jordan.rivera@example.com \textbullet{} +55 (00) 00000-0000\\[0.2ex]
-  \href{https://linkedin.com/in/example}{linkedin.com/in/example} \textbullet{}
-  \href{https://github.com/example}{github.com/example} \textbullet{}
-  \href{https://example.github.io}{example.github.io}
+    {\LARGE \textbf{Jordan Rivera}}
+    \\ [0.1cm]
+    Remoto, Brasil
+    {\textbullet}
+    Email: \href{mailto:jordan.rivera@example.com}{jordan.rivera@example.com}
+    {\textbullet}
+    Cel: (00) 0 0000-0000
+    {\textbullet}
+    \href{https://www.linkedin.com/in/example/}{linkedin.com/in/example}
+    {\textbullet}
+    \href{https://github.com/example}{github.com/example}
+    {\textbullet}
+    \href{https://example.github.io}{example.github.io}
 \end{center}
 
-\section{Summary}
-Cybersecurity professional focused on Application Security and DevSecOps, with a
-background in Information Security. Hands-on with threat modeling, SAST/DAST/SCA
-automation in CI/CD pipelines, and offensive testing in lab environments.
-Comfortable turning security findings into prioritized, actionable remediation.
+\section{Resumo}
+Profissional de Cibersegurança com foco em \textbf{Application Security} e \textbf{DevSecOps} e
+formação em \textbf{Segurança da Informação}. Experiência prática em \textbf{modelagem de ameaças},
+automação de \textbf{SAST/DAST/SCA} em pipelines de CI/CD e testes ofensivos em ambientes de
+laboratório. Capacidade de transformar achados de segurança em correções priorizadas e acionáveis.
 
-\section{Skills}
-\begin{tight}
-  \item \textbf{AppSec \& DevSecOps:} SSDLC, Threat Modeling (STRIDE, DFD), SAST, DAST, SCA, IaC scanning, CI/CD (GitHub Actions, Jenkins), Shift Left
-  \item \textbf{Frameworks:} OWASP (Top 10, ASVS, SAMM), NIST, MITRE ATT\&CK
-  \item \textbf{Offensive Security:} Web pentest, enumeration, exploitation, privilege escalation, CTFs
-  \item \textbf{Soft Skills:} Critical thinking, ownership, clear technical communication
-\end{tight}
+\section{Habilidades}
+\begin{itemize}
+\item \textbf{AppSec e DevSecOps:} SSDLC, Modelagem de Ameaças (STRIDE, DFD), SAST, DAST, SCA, IaC, Pipelines CI/CD (GitHub Actions, Jenkins), Shift Left.
+\item \textbf{Frameworks:} OWASP (Top 10, ASVS, SAMM), NIST e MITRE ATT\&CK.
+\item \textbf{Segurança Ofensiva:} Pentest web, enumeração, exploração, escalonamento de privilégio, CTFs.
+\item \textbf{Soft Skills:} Pensamento crítico, ownership e comunicação técnica clara.
+\end{itemize}
 
-\section{Experience}
-\role{Security Operations Analyst}{Example Security Co.}{Remote}{2025 -- Present}
-\begin{tight}
-  \item Monitor and triage security events; support incident response workflows.
-  \item Document detections and contribute to internal playbooks.
-\end{tight}
+\section{Experiências}
+\subsection*{\texorpdfstring{
+            \textbf{Example Security Co.} \hfill Remoto
+        }{
+            Example Security Co. -- Remoto
+        }}
+    \textit{Analista de Operações de Segurança \hfill Jan 2025 - O Momento}
+    \begin{itemize}
+        \item Monitoramento e triagem de eventos de segurança; apoio ao fluxo de resposta a incidentes.
+        \item Documentação de detecções e contribuição para playbooks internos.
+    \end{itemize}
 
-\vspace{0.6ex}
-\role{Process \& Operations Analyst}{Example Industries}{Remote}{2020 -- 2025}
-\begin{tight}
-  \item Optimized operational workflows (Kanban, 5W2H) to reduce cycle time.
-  \item Automated recurring reporting tasks with lightweight scripts.
-\end{tight}
+\subsection*{\texorpdfstring{
+            \textbf{Example Industries} \hfill Remoto
+        }{
+            Example Industries -- Remoto
+        }}
+    \textit{Analista de Processos e Operações \hfill 2020 - 2025}
+    \begin{itemize}
+        \item Otimização de fluxos operacionais (Kanban, 5W2H) para reduzir tempo de ciclo.
+        \item Automação de relatórios recorrentes com scripts leves.
+    \end{itemize}
 
-\section{Education}
-\role{Postgraduate, Offensive Cybersecurity}{Example Academy}{Remote}{2024 -- 2025}
-\role{Technologist, Information Security}{Example College}{Brazil}{2020 -- 2023}
+\section{Educação}
+    \subsection*{\texorpdfstring{
+            \textbf{Example Academy} \hfill Remoto/EAD
+        }{
+            Example Academy -- Remoto/EAD
+        }}
+    \textit{Pós-graduação, \textbf{Cibersegurança Ofensiva} \hfill 2024 - 2025}
 
-\section{Certifications}
-\begin{tight}
-  \item CEH -- EC-Council (in progress)
-  \item Security+ -- CompTIA (planned)
-\end{tight}
+    \subsection*{\texorpdfstring{
+            \textbf{Example College} \hfill Brasil
+        }{
+            Example College -- Brasil
+        }}
+    \textit{Tecnólogo, \textbf{Segurança da Informação} \hfill 2020 - 2023}
 
-\section{Projects}
-\begin{tight}
-  \item \textbf{DevSecOps AppSec Lab} -- SAST/DAST/SCA pipeline on a vulnerable app.
+\section{Certificações}
+\begin{itemize}
+\item \textbf{CEH} -- EC-Council (em andamento)
+\item \textbf{Security+} -- CompTIA (planejada)
+\end{itemize}
+
+\section{Projetos}
+        \textit{\textbf{DevSecOps AppSec Lab}} - pipeline de SAST/DAST/SCA sobre um app vulnerável.
         \href{https://github.com/example/appsec-lab}{github.com/example/appsec-lab}
-\end{tight}
 
 \end{document}

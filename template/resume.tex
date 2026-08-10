@@ -1,141 +1,133 @@
-%==============================================================================
-%  ATS-Friendly LaTeX Resume Template
-%  ---------------------------------------------------------------------------
-%  A single-column, machine-readable CV template designed to survive automated
-%  Applicant Tracking System (ATS) parsing while still looking clean to humans.
+% =====================================================================
+%  ATS-Friendly LaTeX Resume — Template
+%  ---------------------------------------------------------------------
+%  Single-column, machine-readable CV that survives ATS parsing.
+%  Replace every [BRACKETED] placeholder with your own information.
 %
-%  Design goals:
-%   * Single column, no text boxes, no multi-column tables  -> ATS reads order
-%   * Selectable real text (never images) for every keyword  -> ATS extracts it
-%   * Standard section titles (Summary / Skills / Experience) -> ATS maps them
-%   * Compiles anywhere (pdfLaTeX) with only common packages   -> Overleaf-ready
+%  Compile with pdfLaTeX (Overleaf: Menu > Compiler > pdfLaTeX).
+%  Language: change [portuguese] in the babel line to [english] etc.
 %
-%  How to use:
-%   1. Replace every [PLACEHOLDER] with your own information.
-%   2. Keep the section titles in your target language, but keep them standard.
-%   3. Compile with pdfLaTeX (Overleaf: Menu > Compiler > pdfLaTeX).
-%
-%  License: MIT (see LICENSE). This template is original work; adapt freely.
-%==============================================================================
+%  Visual style inspired by common ATS LaTeX resume layouts
+%  (see e.g. github.com/celiobjunior/resume-template). This file is an
+%  original, generic template — MIT licensed (see LICENSE).
+% =====================================================================
 
 \documentclass[a4paper,10pt]{article}
 
-% --- Encoding & language --------------------------------------------------
+% --- Packages ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[english]{babel}      % change to your language, e.g. [portuguese]
-
-% --- Layout ---------------------------------------------------------------
-\usepackage[top=1.2cm,bottom=1.2cm,left=1.4cm,right=1.4cm]{geometry}
-\usepackage{parskip}             % blank-line paragraph spacing, no indent
-\usepackage{enumitem}            % compact list control
-\usepackage{titlesec}            % section formatting
-\usepackage{xcolor}
-
-% --- Hyperlinks (kept black so print/ATS stay neutral) --------------------
+\usepackage[portuguese]{babel}   % change to [english] / [spanish] ...
+\usepackage{geometry}
+\usepackage{parskip}
 \usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=black, citecolor=black}
+
+% --- Document configuration ---
+\geometry{top=1.0cm, bottom=1.0cm, left=1.0cm, right=1.0cm}
+\pagestyle{empty}
 \hypersetup{
-  colorlinks=true,
-  linkcolor=black, urlcolor=black, citecolor=black,
-  pdftitle={Resume - [YOUR NAME]},
-  pdfauthor={[YOUR NAME]}
+    pdftitle={Curriculo - [SEU NOME]},
+    pdfauthor={[SEU NOME]},
+    bookmarksdepth=1
 }
 
-% --- Global tweaks --------------------------------------------------------
-\pagestyle{empty}                % no page numbers
-\setcounter{secnumdepth}{0}      % no section numbers
+% No section numbers
+\setcounter{secnumdepth}{0}
 
-% Section heading: bold, with a full-width rule underneath.
+% Section headings: bold, with a full-width rule underneath
 \titleformat{\section}
-  {\large\bfseries\uppercase}
-  {}{0em}{}
-  [\vspace{-0.4ex}\titlerule\vspace{0.2ex}]
-\titlespacing{\section}{0pt}{1.2ex}{0.8ex}
-
-% Compact bullet list helper.
-\newlist{tight}{itemize}{1}
-\setlist[tight]{leftmargin=1.25em,itemsep=1pt,topsep=1pt,parsep=0pt}
-
-% One reusable "role @ company | location | dates" header line.
-% #1 = Job title | #2 = Company | #3 = Location | #4 = Dates
-\newcommand{\role}[4]{%
-  \textbf{#1} \hfill \textbf{#4}\\%
-  \textit{#2} \hfill \textit{#3}\par\vspace{0.3ex}%
-}
+{\Large\bfseries}
+{}
+{0em}
+{}
+[\titlerule\vspace{0.5ex}]
 
 \begin{document}
 
-%==============================================================================
-%  HEADER  --  name + one line of contact info (all real, selectable text)
-%==============================================================================
+% --- HEADER ---
 \begin{center}
-  {\LARGE \textbf{[YOUR NAME]}}\\[0.35ex]
-  [CITY, STATE/COUNTRY] \textbullet{} [YOUR EMAIL] \textbullet{} [YOUR PHONE]\\[0.2ex]
-  \href{https://linkedin.com/in/your-handle}{linkedin.com/in/your-handle} \textbullet{}
-  \href{https://github.com/your-handle}{github.com/your-handle} \textbullet{}
-  \href{https://your-portfolio.example}{your-portfolio.example}
+    {\LARGE \textbf{[SEU NOME]}}
+    \\ [0.1cm]
+    [Cidade, Estado]
+    {\textbullet}
+    Email: \href{mailto:[seu.email@exemplo.com]}{[seu.email@exemplo.com]}
+    {\textbullet}
+    Cel: [(00) 0 0000-0000]
+    {\textbullet}
+    \href{https://www.linkedin.com/in/[seu-usuario]/}{linkedin.com/in/[seu-usuario]}
+    {\textbullet}
+    \href{https://github.com/[seu-usuario]}{github.com/[seu-usuario]}
+    {\textbullet}
+    \href{https://[seu-portfolio.exemplo]}{[seu-portfolio.exemplo]}
 \end{center}
 
-%==============================================================================
-%  SUMMARY  --  3-4 lines, keyword-dense, no fluff
-%==============================================================================
-\section{Summary}
-[2-4 sentence professional summary. State your role/specialty, years of
-experience, the 3-4 skills you most want an ATS to match, and one measurable
-outcome. Example: "Security professional specializing in [AREA], with
-[N] years across [DOMAINS]. Strong in [SKILL 1], [SKILL 2] and [SKILL 3]."]
+% --- RESUMO (4-5 linhas de máximo impacto) ---
+\section{Resumo}
+[Escreva um resumo profissional de 4 a 5 linhas. Indique sua área/especialidade, anos de
+experiência, as 3-4 competências que você mais quer que um ATS reconheça, e um resultado
+mensurável. Use \textbf{negrito} nas palavras-chave que importam.]
 
-%==============================================================================
-%  SKILLS  --  grouped keywords; keep the exact terms from the job posting
-%==============================================================================
-\section{Skills}
-\begin{tight}
-  \item \textbf{[Skill Group 1]:} [keyword, keyword, keyword, keyword]
-  \item \textbf{[Skill Group 2]:} [keyword, keyword, keyword, keyword]
-  \item \textbf{[Skill Group 3]:} [keyword, keyword, keyword]
-  \item \textbf{[Soft Skills]:} [keyword, keyword, keyword]
-\end{tight}
+% --- HABILIDADES (keywords essenciais para ATS) ---
+\section{Habilidades}
+\begin{itemize}
+\item \textbf{[Grupo de habilidades 1]:} [palavra-chave, palavra-chave, palavra-chave, palavra-chave]
+\item \textbf{[Grupo de habilidades 2]:} [palavra-chave, palavra-chave, palavra-chave]
+\item \textbf{[Grupo de habilidades 3]:} [palavra-chave, palavra-chave, palavra-chave]
+\item \textbf{[Soft Skills]:} [palavra-chave, palavra-chave, palavra-chave]
+\end{itemize}
 
-%==============================================================================
-%  EXPERIENCE  --  most recent first; lead each bullet with an action verb
-%==============================================================================
-\section{Experience}
-\role{[Job Title]}{[Company]}{[Location]}{[Start] -- [End]}
-\begin{tight}
-  \item [Action verb + what you did + tools + measurable result.]
-  \item [Action verb + what you did + tools + measurable result.]
-\end{tight}
+% --- EXPERIÊNCIA (mais recente primeiro) ---
+\section{Experiências}
+\subsection*{\texorpdfstring{
+            \textbf{[EMPRESA]} \hfill [Cidade, Estado]
+        }{
+            [EMPRESA] -- [Cidade, Estado]
+        }}
+    \textit{[Cargo] \hfill [Mês Ano] - [Mês Ano]}
+    \begin{itemize}
+        \item [Verbo de ação + o que você fez + ferramenta + resultado mensurável.]
+        \item [Verbo de ação + o que você fez + ferramenta + resultado mensurável.]
+    \end{itemize}
 
-\vspace{0.6ex}
-\role{[Job Title]}{[Company]}{[Location]}{[Start] -- [End]}
-\begin{tight}
-  \item [Action verb + what you did + tools + measurable result.]
-  \item [Action verb + what you did + tools + measurable result.]
-\end{tight}
+\subsection*{\texorpdfstring{
+            \textbf{[EMPRESA]} \hfill [Cidade, Estado]
+        }{
+            [EMPRESA] -- [Cidade, Estado]
+        }}
+    \textit{[Cargo] \hfill [Mês Ano] - [Mês Ano]}
+    \begin{itemize}
+        \item [Verbo de ação + o que você fez + ferramenta + resultado mensurável.]
+    \end{itemize}
 
-%==============================================================================
-%  EDUCATION
-%==============================================================================
-\section{Education}
-\role{[Degree, Field]}{[Institution]}{[Location]}{[Start] -- [End]}
-\role{[Degree, Field]}{[Institution]}{[Location]}{[Start] -- [End]}
+% --- EDUCAÇÃO ---
+\section{Educação}
+    \subsection*{\texorpdfstring{
+            \textbf{[INSTITUIÇÃO]} \hfill [Cidade, Estado]
+        }{
+            [INSTITUIÇÃO] -- [Cidade, Estado]
+        }}
+    \textit{[Grau, \textbf{Curso}] \hfill [Ano] - [Ano]}
 
-%==============================================================================
-%  CERTIFICATIONS  (optional -- delete if unused)
-%==============================================================================
-\section{Certifications}
-\begin{tight}
-  \item [Certification name] -- [Issuer] ([Year or "in progress"])
-  \item [Certification name] -- [Issuer] ([Year or "in progress"])
-\end{tight}
+    \subsection*{\texorpdfstring{
+            \textbf{[INSTITUIÇÃO]} \hfill [Cidade, Estado]
+        }{
+            [INSTITUIÇÃO] -- [Cidade, Estado]
+        }}
+    \textit{[Grau, \textbf{Curso}] \hfill [Ano] - [Ano]}
 
-%==============================================================================
-%  PROJECTS  (optional -- great for portfolios; link the repo)
-%==============================================================================
-\section{Projects}
-\begin{tight}
-  \item \textbf{[Project name]} -- [one-line description].
-        \href{https://github.com/your-handle/your-repo}{github.com/your-handle/your-repo}
-\end{tight}
+% --- CERTIFICAÇÕES (opcional — remova se não usar) ---
+\section{Certificações}
+\begin{itemize}
+\item \textbf{[Certificação]} -- [Emissor] ([Ano ou "em andamento"])
+\item \textbf{[Certificação]} -- [Emissor] ([Ano ou "em andamento"])
+\end{itemize}
+
+% --- PROJETOS (opcional — ótimo para portfólio) ---
+\section{Projetos}
+        \textit{\textbf{[Nome do projeto]}} - [descrição em uma linha].
+        \href{https://github.com/[seu-usuario]/[repo]}{github.com/[seu-usuario]/[repo]}
 
 \end{document}

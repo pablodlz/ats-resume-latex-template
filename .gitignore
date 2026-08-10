@@ -1,0 +1,29 @@
+# --- Local publication material (kept local, never versioned) ---
+# Drafts for LinkedIn / Medium live here and stay on my machine.
+social/
+
+# --- LaTeX build artefacts ---
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.run.xml
+*.xdv
+*.dvi
+# Compiled output — the .tex source is the canonical artefact.
+*.pdf
+
+# --- Local tooling / editors / OS ---
+.claude/
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

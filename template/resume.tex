@@ -1,0 +1,141 @@
+%==============================================================================
+%  ATS-Friendly LaTeX Resume Template
+%  ---------------------------------------------------------------------------
+%  A single-column, machine-readable CV template designed to survive automated
+%  Applicant Tracking System (ATS) parsing while still looking clean to humans.
+%
+%  Design goals:
+%   * Single column, no text boxes, no multi-column tables  -> ATS reads order
+%   * Selectable real text (never images) for every keyword  -> ATS extracts it
+%   * Standard section titles (Summary / Skills / Experience) -> ATS maps them
+%   * Compiles anywhere (pdfLaTeX) with only common packages   -> Overleaf-ready
+%
+%  How to use:
+%   1. Replace every [PLACEHOLDER] with your own information.
+%   2. Keep the section titles in your target language, but keep them standard.
+%   3. Compile with pdfLaTeX (Overleaf: Menu > Compiler > pdfLaTeX).
+%
+%  License: MIT (see LICENSE). This template is original work; adapt freely.
+%==============================================================================
+
+\documentclass[a4paper,10pt]{article}
+
+% --- Encoding & language --------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}      % change to your language, e.g. [portuguese]
+
+% --- Layout ---------------------------------------------------------------
+\usepackage[top=1.2cm,bottom=1.2cm,left=1.4cm,right=1.4cm]{geometry}
+\usepackage{parskip}             % blank-line paragraph spacing, no indent
+\usepackage{enumitem}            % compact list control
+\usepackage{titlesec}            % section formatting
+\usepackage{xcolor}
+
+% --- Hyperlinks (kept black so print/ATS stay neutral) --------------------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black, urlcolor=black, citecolor=black,
+  pdftitle={Resume - [YOUR NAME]},
+  pdfauthor={[YOUR NAME]}
+}
+
+% --- Global tweaks --------------------------------------------------------
+\pagestyle{empty}                % no page numbers
+\setcounter{secnumdepth}{0}      % no section numbers
+
+% Section heading: bold, with a full-width rule underneath.
+\titleformat{\section}
+  {\large\bfseries\uppercase}
+  {}{0em}{}
+  [\vspace{-0.4ex}\titlerule\vspace{0.2ex}]
+\titlespacing{\section}{0pt}{1.2ex}{0.8ex}
+
+% Compact bullet list helper.
+\newlist{tight}{itemize}{1}
+\setlist[tight]{leftmargin=1.25em,itemsep=1pt,topsep=1pt,parsep=0pt}
+
+% One reusable "role @ company | location | dates" header line.
+% #1 = Job title | #2 = Company | #3 = Location | #4 = Dates
+\newcommand{\role}[4]{%
+  \textbf{#1} \hfill \textbf{#4}\\%
+  \textit{#2} \hfill \textit{#3}\par\vspace{0.3ex}%
+}
+
+\begin{document}
+
+%==============================================================================
+%  HEADER  --  name + one line of contact info (all real, selectable text)
+%==============================================================================
+\begin{center}
+  {\LARGE \textbf{[YOUR NAME]}}\\[0.35ex]
+  [CITY, STATE/COUNTRY] \textbullet{} [YOUR EMAIL] \textbullet{} [YOUR PHONE]\\[0.2ex]
+  \href{https://linkedin.com/in/your-handle}{linkedin.com/in/your-handle} \textbullet{}
+  \href{https://github.com/your-handle}{github.com/your-handle} \textbullet{}
+  \href{https://your-portfolio.example}{your-portfolio.example}
+\end{center}
+
+%==============================================================================
+%  SUMMARY  --  3-4 lines, keyword-dense, no fluff
+%==============================================================================
+\section{Summary}
+[2-4 sentence professional summary. State your role/specialty, years of
+experience, the 3-4 skills you most want an ATS to match, and one measurable
+outcome. Example: "Security professional specializing in [AREA], with
+[N] years across [DOMAINS]. Strong in [SKILL 1], [SKILL 2] and [SKILL 3]."]
+
+%==============================================================================
+%  SKILLS  --  grouped keywords; keep the exact terms from the job posting
+%==============================================================================
+\section{Skills}
+\begin{tight}
+  \item \textbf{[Skill Group 1]:} [keyword, keyword, keyword, keyword]
+  \item \textbf{[Skill Group 2]:} [keyword, keyword, keyword, keyword]
+  \item \textbf{[Skill Group 3]:} [keyword, keyword, keyword]
+  \item \textbf{[Soft Skills]:} [keyword, keyword, keyword]
+\end{tight}
+
+%==============================================================================
+%  EXPERIENCE  --  most recent first; lead each bullet with an action verb
+%==============================================================================
+\section{Experience}
+\role{[Job Title]}{[Company]}{[Location]}{[Start] -- [End]}
+\begin{tight}
+  \item [Action verb + what you did + tools + measurable result.]
+  \item [Action verb + what you did + tools + measurable result.]
+\end{tight}
+
+\vspace{0.6ex}
+\role{[Job Title]}{[Company]}{[Location]}{[Start] -- [End]}
+\begin{tight}
+  \item [Action verb + what you did + tools + measurable result.]
+  \item [Action verb + what you did + tools + measurable result.]
+\end{tight}
+
+%==============================================================================
+%  EDUCATION
+%==============================================================================
+\section{Education}
+\role{[Degree, Field]}{[Institution]}{[Location]}{[Start] -- [End]}
+\role{[Degree, Field]}{[Institution]}{[Location]}{[Start] -- [End]}
+
+%==============================================================================
+%  CERTIFICATIONS  (optional -- delete if unused)
+%==============================================================================
+\section{Certifications}
+\begin{tight}
+  \item [Certification name] -- [Issuer] ([Year or "in progress"])
+  \item [Certification name] -- [Issuer] ([Year or "in progress"])
+\end{tight}
+
+%==============================================================================
+%  PROJECTS  (optional -- great for portfolios; link the repo)
+%==============================================================================
+\section{Projects}
+\begin{tight}
+  \item \textbf{[Project name]} -- [one-line description].
+        \href{https://github.com/your-handle/your-repo}{github.com/your-handle/your-repo}
+\end{tight}
+
+\end{document}

@@ -1,0 +1,89 @@
+%==============================================================================
+%  EXAMPLE RESUME (fictional) built from resume.tex
+%  ---------------------------------------------------------------------------
+%  Every person, company and contact below is FICTIONAL and exists only to
+%  show how a filled-in resume looks. Replace with your own data or start from
+%  the empty ../template/resume.tex instead.
+%==============================================================================
+
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+
+\usepackage[top=1.2cm,bottom=1.2cm,left=1.4cm,right=1.4cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black, urlcolor=black, citecolor=black,
+  pdftitle={Resume - Jordan Rivera}, pdfauthor={Jordan Rivera}
+}
+
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\large\bfseries\uppercase}{}{0em}{}[\vspace{-0.4ex}\titlerule\vspace{0.2ex}]
+\titlespacing{\section}{0pt}{1.2ex}{0.8ex}
+\newlist{tight}{itemize}{1}
+\setlist[tight]{leftmargin=1.25em,itemsep=1pt,topsep=1pt,parsep=0pt}
+\newcommand{\role}[4]{\textbf{#1} \hfill \textbf{#4}\\\textit{#2} \hfill \textit{#3}\par\vspace{0.3ex}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \textbf{Jordan Rivera}}\\[0.35ex]
+  Remote, Brazil \textbullet{} jordan.rivera@example.com \textbullet{} +55 (00) 00000-0000\\[0.2ex]
+  \href{https://linkedin.com/in/example}{linkedin.com/in/example} \textbullet{}
+  \href{https://github.com/example}{github.com/example} \textbullet{}
+  \href{https://example.github.io}{example.github.io}
+\end{center}
+
+\section{Summary}
+Cybersecurity professional focused on Application Security and DevSecOps, with a
+background in Information Security. Hands-on with threat modeling, SAST/DAST/SCA
+automation in CI/CD pipelines, and offensive testing in lab environments.
+Comfortable turning security findings into prioritized, actionable remediation.
+
+\section{Skills}
+\begin{tight}
+  \item \textbf{AppSec \& DevSecOps:} SSDLC, Threat Modeling (STRIDE, DFD), SAST, DAST, SCA, IaC scanning, CI/CD (GitHub Actions, Jenkins), Shift Left
+  \item \textbf{Frameworks:} OWASP (Top 10, ASVS, SAMM), NIST, MITRE ATT\&CK
+  \item \textbf{Offensive Security:} Web pentest, enumeration, exploitation, privilege escalation, CTFs
+  \item \textbf{Soft Skills:} Critical thinking, ownership, clear technical communication
+\end{tight}
+
+\section{Experience}
+\role{Security Operations Analyst}{Example Security Co.}{Remote}{2025 -- Present}
+\begin{tight}
+  \item Monitor and triage security events; support incident response workflows.
+  \item Document detections and contribute to internal playbooks.
+\end{tight}
+
+\vspace{0.6ex}
+\role{Process \& Operations Analyst}{Example Industries}{Remote}{2020 -- 2025}
+\begin{tight}
+  \item Optimized operational workflows (Kanban, 5W2H) to reduce cycle time.
+  \item Automated recurring reporting tasks with lightweight scripts.
+\end{tight}
+
+\section{Education}
+\role{Postgraduate, Offensive Cybersecurity}{Example Academy}{Remote}{2024 -- 2025}
+\role{Technologist, Information Security}{Example College}{Brazil}{2020 -- 2023}
+
+\section{Certifications}
+\begin{tight}
+  \item CEH -- EC-Council (in progress)
+  \item Security+ -- CompTIA (planned)
+\end{tight}
+
+\section{Projects}
+\begin{tight}
+  \item \textbf{DevSecOps AppSec Lab} -- SAST/DAST/SCA pipeline on a vulnerable app.
+        \href{https://github.com/example/appsec-lab}{github.com/example/appsec-lab}
+\end{tight}
+
+\end{document}

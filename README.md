@@ -11,6 +11,8 @@ Single-column, machine-readable, Overleaf-ready — fork it, replace the placeho
 ![ATS](https://img.shields.io/badge/ATS-friendly-00B2DF?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)
 
+<img src="docs/preview.png" alt="A résumé built with this template" width="540" />
+
 </div>
 
 ---
@@ -102,8 +104,10 @@ still read well to a human.
 
 ## 🔒 A note on privacy
 
-This is a **template**, not anyone's real resume. There is **no personal data** here by design — the
-example is entirely fictional. Bring your own information, and keep your filled-in copy out of public repos.
+The **template** and **example** files contain no personal data by design — the example is entirely
+fictional. The preview image above is the author's own CV (already public on the
+[portfolio](https://pablodlz.github.io/portfolio/)), shown as a real example of the template in use.
+Bring your own information and keep your filled-in copy wherever you choose.
 
 ## 🙏 Credits
 
